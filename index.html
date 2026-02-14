@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Giselle 💖</title>
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    font-family:'Segoe UI', cursive;
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* Contenedor */
+.contenedor{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:40px 20px;
+    text-align:center;
+}
+
+/* Pantalla inicio */
+#inicio{
+    margin-top:40vh;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff4b6e;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,75,110,0.6);
+    transition:0.3s;
+}
+button:hover{ transform:scale(1.1); }
+
+/* Carta */
+.carta{
+    display:none;
+    background:rgba(255,255,255,0.95);
+    color:#333;
+    padding:30px;
+    border-radius:20px;
+    width:100%;
+    max-width:500px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+    margin-top:40px;
+    transition:0.5s;
+}
+
+.brillo{
+    box-shadow:0 0 40px gold, 0 0 80px hotpink;
+}
+
+h1{ color:#ff3e6c; }
+
+#texto{
+    font-size:17px;
+    min-height:150px;
+    white-space:pre-line;
+}
+
+#final{
+    display:none;
+    font-size:22px;
+    margin-top:20px;
+    color:#ff2e63;
+    animation:aparecer 2s ease forwards;
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:scale(0.5);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* Estrellas */
+.estrella{
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:white;
+    animation:brillar 2s infinite alternate;
+    z-index:-1;
+}
+@keyframes brillar{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* Corazones */
+.corazon{
+    position:fixed;
+    font-size:20px;
+    animation:flotar 6s linear infinite;
+    z-index:-1;
+}
+@keyframes flotar{
+    0%{transform:translateY(100vh); opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* Pétalos */
+.petalo{
+    position:fixed;
+    font-size:20px;
+    animation:caer 7s linear infinite;
+    z-index:-1;
+}
+@keyframes caer{
+    0%{transform:translateY(-10vh) rotate(0deg); opacity:1;}
+    100%{transform:translateY(100vh) rotate(360deg); opacity:0;}
+}
+
+video{
+    width:100%;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(255,105,180,0.6);
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<div id="inicio">
+    <h2>Giselle 💕</h2>
+    <button onclick="abrirCarta()">Ábreme 💌</button>
+</div>
+
+<div class="carta" id="carta">
+    <h1>Feliz 14 de Febrero Giselle 💖</h1>
+    <div id="texto"></div>
+
+    <div id="final">Eres mi persona especial, TE QUIEROOOOOO 💕</div>
+
+    <div id="videoContainer" style="display:none;">
+        <video id="videoRomantico" controls>
+            <source src="spiderman.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+</div>
+
+<audio id="musica" loop>
+    <source src="Photograph.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// ⭐ Estrellas
+for(let i=0;i<120;i++){
+    const estrella=document.createElement("div");
+    estrella.classList.add("estrella");
+    estrella.style.left=Math.random()*100+"vw";
+    estrella.style.top=Math.random()*100+"vh";
+    estrella.style.animationDuration=Math.random()*2+1+"s";
+    document.body.appendChild(estrella);
+}
+
+// 💕 Corazones
+function crearCorazon(){
+    const corazon=document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML="💖";
+    corazon.style.left=Math.random()*100+"vw";
+    corazon.style.fontSize=Math.random()*20+20+"px";
+    document.body.appendChild(corazon);
+    setTimeout(()=>corazon.remove(),6000);
+}
+setInterval(crearCorazon,500);
+
+// 🌹 Pétalos
+function crearPetalo(){
+    const petalo=document.createElement("div");
+    petalo.classList.add("petalo");
+    petalo.innerHTML="🌹";
+    petalo.style.left=Math.random()*100+"vw";
+    petalo.style.fontSize=Math.random()*15+15+"px";
+    document.body.appendChild(petalo);
+    setTimeout(()=>petalo.remove(),7000);
+}
+setInterval(crearPetalo,700);
+
+// Abrir carta
+function abrirCarta(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("carta").style.display="block";
+    document.getElementById("musica").play();
+    escribir();
+    window.scrollTo(0,0);
+}
+
+// Máquina de escribir
+const mensaje=`Giselle...
+
+Holaaa, espero que cuando estes leyendo esto sea junto con tus flores y tu Hello Kitty por un lado,
+aunque no me creas esta es la primera vez en mi vida que le regalo flores a alguien y me alegra que seas tu,
+espero y te guste el detalle porque lo hago con todo mi corazón, te juro que daria lo que fuera por ver tu cara de felicidad y emoción (si es que te emocinaste jaja) al momento que te den las cosas o leyendo esta carta porque me gusta cuando sonries verte feliz ver tus lindos ojos,
+recuerdas de el secreto que me lo tenian para hoy? pues te lo confieso es este porque crees que no te queria decir nada pero creo que al menos no menti cuando te dije que te iba a gustar tanto como a mi.
+
+En verdad espero que todo esto te guste, me hubiera encantado darte todo yo personalmente, pero igual creo que te va a poner feliz todo esto.
+"Porque desde que llegaste,
+todo lo bonito me recuerda a ti"
+
+Gracias por existir. 💕
+
+-Víctor 
+14/02/2026`;
+
+let i=0;
+function escribir(){
+    if(i < mensaje.length){
+        document.getElementById("texto").innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribir,40);
+    } else {
+        animacionFinal();
+    }
+}
+
+// ✨ Animación final
+function animacionFinal(){
+    document.getElementById("carta").classList.add("brillo");
+    document.getElementById("final").style.display="block";
+
+    setTimeout(()=>{
+        document.getElementById("videoContainer").style.display="block";
+        document.getElementById("videoContainer").scrollIntoView({behavior:"smooth"});
+    },2000);
+}
+
+// 🎵 Control música con video
+const video = document.getElementById("videoRomantico");
+const musica = document.getElementById("musica");
+
+video.addEventListener("play", function() {
+    musica.pause();
+});
+
+video.addEventListener("pause", function() {
+    musica.play();
+});
+
+video.addEventListener("ended", function() {
+    musica.play();
+});
+
+</script>
+
+</body>
+</html>
